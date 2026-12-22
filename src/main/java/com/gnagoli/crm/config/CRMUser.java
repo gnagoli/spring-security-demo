@@ -1,6 +1,6 @@
 package com.gnagoli.crm.config;
 
-import org.springframework.security.core.annotation.AuthenticationPincipal;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import java.lang.annotation.*;
 
 @Target({ ElementType.PARAMETER })
