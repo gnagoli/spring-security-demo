@@ -1,6 +1,7 @@
 package com.gnagoli.crm.domain;
 
 import java.util.UUID;
+import jakarta.persistence.Entity;
 
 @Entity
 public record Customer(UUID id, String name, String email, String phone){
