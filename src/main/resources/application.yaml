@@ -1,0 +1,13 @@
+spring:
+  application:
+    name: crm
+
+
+  config:
+#   activate:
+#     on-profile: prod
+    datasource:
+      url: jdbc:postgresql://localhost:5432:/crm
+      username: postgres
+      password: root
+      driver-class-name: org.postgresql.Driver
