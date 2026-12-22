@@ -1,7 +1,9 @@
 package com.gnagoli.crm.config;
 
 import org.springframework.security.access.prepost.PreAuthorize;
-import java.lang.annatation.*;
+
+import java.lang.annotation.Retention;
+import java.lang.annotation.Target;
 
 
 @Target({ ElementType.METHOD, ElementType.TYPE })
