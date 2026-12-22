@@ -7,5 +7,4 @@ import static org.springframework.http.HttpStatus.CREATED;
 
 public class CustomerController {
 
-
 }
