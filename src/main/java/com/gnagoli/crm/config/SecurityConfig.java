@@ -1,19 +1,27 @@
 package com.gnagoli.config;
 
-import org.springframework.context.annotation.Bean;
-import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
-import org.springframework.security.config.annotation.web.builders.HttpSecurity;
-import org.springframework.security.web.SecurityFilterChain;
-import org.springframework.security.web.csrf.CookieCsrfTokenRepository;
-import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 
-import com.gnagoli.crm.repository.CustomerRepository;
+import org.springframework.security.core.userdetails.UserDetails;
+
+
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.csrf.CookieCsrfTokenRepository;
+import org.springframework.web.cors.CorsConfiguration;
+
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.provisioning.InMemoryUserDetailsManager;
+
+import com.gnagoli.crm.repository.UserRepository;
 
 import java.util.List;
+
 
 @Configuration
 public class SecurityConfig {
@@ -38,22 +46,30 @@ public class SecurityConfig {
 		http.csrf(csrf -> csrf
 				.csrfTokenRepository(CookieCsrfTokenRepository
 					.withHttpOnlyFalse())
+				)
 				.cors(cors -> cors.configurationSource(request -> {
 					CorsConfiguration config = new CorsConfiguration();
 					config.setAllowedOrigins(List.of("http://localhost:8080"));
 					config.setAllowedMethods(List.of("GET","POST","PUT","DELETE"));
 					return config;
-				})));
+				}));
 		return http.build();
 	}
 
 	@Bean
-	public UserDetailsService userDetailsService(CustomerRepository repository){
-		return username-> repository.findByEmail(username)
-			.map(customer -> User.withUsername(customer.email())
-					.password(customer.password()) // Must be encoded (e.g., Bcrypt)
-					.authorities("ROLE_USER")
-					.orElseThrow(()-> new UsernameNotFoundException("User not found" + username )));
+	UserDetailsService userDetailsService(PasswordEncoder encoder) {
+		String password = encoder.encode("password");
+		UserDetails user = User.withUsername("user").password(password).roles("USER").build();
+		return new InMemoryUserDetailsManager(user);
 	}
 
+/*	@Bean
+	public UserDetailsService userDetailsService(UserRepository repository){
+		return username-> repository.findByEmail(username)
+			.map(user -> User.withUsername(user.email())
+					.password(user.password()) // Must be encoded (e.g., Bcrypt)
+					.authorities("ROLE_USER")
+					).orElseThrow(() -> new UsernameNotFoundException("User not found: " + username));;
+	}
+*/
 }
